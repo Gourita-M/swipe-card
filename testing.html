@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Swipe App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .card {
+      transition: transform 0.3s, opacity 0.3s ease;
+      user-select: none;
+    }
+  </style>
+</head>
+<body class="flex flex-col justify-center items-center">
+
+  <h1 class="text-3xl font-bold mb-6">Swipe App</h1>
+
+  <div id="cardcontainer" class="grid justify-center items-center h-[600px] w-[600px] bg-blue-500 relative">
+    <div id="card" class="card w-64 h-64 bg-red-100">1</div>
+  </div>
+  <!--<script>
+    const images = [
+      './aaa.jpg',
+      'https://picsum.photos/id/1016/300/400',
+      'https://picsum.photos/id/1018/300/400',
+      'https://picsum.photos/id/1020/300/400',
+      'https://picsum.photos/id/1024/300/400'
+    ];
+
+    const container = document.getElementById('card-container');
+    const favorites = document.getElementById('favorites');
+    let index = 0;
+
+    function createCard(src) {
+      const card = document.createElement('div');
+      card.className = "card absolute w-80 h-96 bg-white rounded-xl shadow-lg overflow-hidden flex items-center justify-center";
+      card.style.backgroundImage = `url(${src})`;
+      card.style.backgroundSize = 'cover';
+      card.style.backgroundPosition = 'center';
+      container.appendChild(card);
+
+      let startX = 0;
+
+      const pointerMove = (e) => {
+        const clientX = e.clientX;
+        const deltaX = clientX - startX;
+        card.style.transform = `translateX(${deltaX}px) rotate(${deltaX / 20}deg)`;
+      };
+
+      const pointerUp = (e) => {
+        const deltaX = e.clientX - startX;
+        if (deltaX > 100) addToFavorites();
+        else if (deltaX < -100) discard();
+        else card.style.transform = 'translateX(0) rotate(0)';
+
+        document.removeEventListener('pointermove', pointerMove);
+        document.removeEventListener('pointerup', pointerUp);
+      };
+
+      const addToFavorites = () => {
+        const fav = document.createElement('img');
+        fav.src = src;
+        fav.className = 'w-20 h-28 object-cover rounded-lg';
+        favorites.appendChild(fav);
+        card.remove();
+        nextCard();
+      };
+
+      const discard = () => {
+        card.remove();
+        nextCard();
+      };
+
+      card.addEventListener('pointerdown', (e) => {
+        startX = e.clientX;
+        document.addEventListener('pointermove', pointerMove);
+        document.addEventListener('pointerup', pointerUp);
+      });
+    }
+
+    function nextCard() {
+      if (index < images.length) {
+        createCard(images[index]);
+        index++;
+      }
+    }
+
+    nextCard();
+  </script>-->
+  <script src="./testing.js"></script>
+</body>
+</html>
